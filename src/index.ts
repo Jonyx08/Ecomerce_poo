@@ -1,17 +1,21 @@
 import express, {Request, Response} from 'express'
 import 'reflect-metadata'
+import { Express } from 'express';
 import 'dotenv/config'
 import {DataBase} from "./database/db"; 
+import userRouter from './routes/user.routes';
 
 const app = express()
 
-function main(){
+async function main(){
     const db = DataBase.getDataBaseInstance();
-    db.init();
+    await db.init();
 }
 
 main();
 
-app.get('/', (req: Request, res: Response) => res.send('hello world'))
+app.use(express.json());
+
+app.use('/api/', userRouter)
 
 app.listen(3000, () => console.log('server is running on port 3000'))
